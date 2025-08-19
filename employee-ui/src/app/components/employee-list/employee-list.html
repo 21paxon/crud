@@ -1,0 +1,120 @@
+<div class="employee-list-container">
+  <div class="header">
+    <h1>Employee Management System</h1>
+    <div class="search-container">
+      <input 
+        type="text" 
+        placeholder="Search employees..." 
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        class="search-input"
+      >
+      <i class="search-icon">🔍</i>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">{{ filteredEmployees.length }}</span>
+      <span class="stat-label">Total Employees</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ employees.length }}</span>
+      <span class="stat-label">All Employees</span>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="employee-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of filteredEmployees" class="employee-row">
+          <td>{{ employee.id }}</td>
+          <td>
+            <ng-container *ngIf="!isEditing(employee); else editName">
+              {{ employee.name }}
+            </ng-container>
+            <ng-template #editName>
+              <input 
+                type="text" 
+                [(ngModel)]="editingEmployee!.name" 
+                class="edit-input"
+              >
+            </ng-template>
+          </td>
+          <td>
+            <ng-container *ngIf="!isEditing(employee); else editEmail">
+              {{ employee.email }}
+            </ng-container>
+            <ng-template #editEmail>
+              <input 
+                type="email" 
+                [(ngModel)]="editingEmployee!.email" 
+                class="edit-input"
+              >
+            </ng-template>
+          </td>
+          <td>
+            <ng-container *ngIf="!isEditing(employee); else editDepartment">
+              {{ employee.department }}
+            </ng-container>
+            <ng-template #editDepartment>
+              <input 
+                type="text" 
+                [(ngModel)]="editingEmployee!.department" 
+                class="edit-input"
+              >
+            </ng-template>
+          </td>
+          <td>
+            <ng-container *ngIf="!isEditing(employee); else editSalary">
+              ${{ employee.salary | number:'1.2-2' }}
+            </ng-container>
+            <ng-template #editSalary>
+              <input 
+                type="number" 
+                [(ngModel)]="editingEmployee!.salary" 
+                class="edit-input"
+                step="0.01"
+                min="0"
+              >
+            </ng-template>
+          </td>
+          <td class="actions">
+            <ng-container *ngIf="!isEditing(employee); else editActions">
+              <button class="btn btn-edit" (click)="editEmployee(employee)">
+                ✏️ Edit
+              </button>
+              <button class="btn btn-delete" (click)="deleteEmployee(employee.id!)">
+                🗑️ Delete
+              </button>
+            </ng-container>
+            <ng-template #editActions>
+              <button class="btn btn-save" (click)="saveEmployee()">
+                💾 Save
+              </button>
+              <button class="btn btn-cancel" (click)="cancelEdit()">
+                ❌ Cancel
+              </button>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="filteredEmployees.length === 0" class="no-data">
+    <div class="no-data-icon">👥</div>
+    <p>No employees found</p>
+    <p *ngIf="searchTerm">Try adjusting your search terms</p>
+  </div>
+</div>

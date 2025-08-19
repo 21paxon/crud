@@ -1,0 +1,244 @@
+.employee-form-container {
+  margin-bottom: 2rem;
+}
+
+.toggle-btn {
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition);
+  
+  &.active {
+    background-color: var(--danger-color);
+    
+    &:hover {
+      background-color: #dc2626;
+    }
+  }
+  
+  &:not(.active):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.form-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--surface-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-top: 1rem;
+  
+  &.show {
+    max-height: 800px;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+  }
+}
+
+.employee-form {
+  h3 {
+    text-align: center;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+  }
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      
+      &::after {
+        content: ' *';
+        color: var(--danger-color);
+      }
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+      background: white;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+        transform: translateY(-1px);
+      }
+      
+      &.valid {
+        border-color: var(--success-color);
+        background: linear-gradient(to right, white, rgb(16 185 129 / 0.02));
+      }
+      
+      &.invalid {
+        border-color: var(--danger-color);
+        background: linear-gradient(to right, white, rgb(239 68 68 / 0.02));
+      }
+      
+      &::placeholder {
+        color: var(--text-muted);
+        opacity: 0.7;
+      }
+    }
+    
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.75rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+      padding-right: 2.5rem;
+      appearance: none;
+    }
+    
+    .validation-message {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--danger-color);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      
+      &::before {
+        content: '⚠️';
+        font-size: 0.75rem;
+      }
+    }
+  }
+  
+  .salary-input-wrapper {
+    position: relative;
+    
+    .currency-symbol {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    
+    input {
+      padding-left: 2.5rem;
+    }
+  }
+  
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    
+    .btn {
+      min-width: 120px;
+      
+      &.submit-btn {
+        background: linear-gradient(135deg, var(--success-color), #059669);
+        
+        &:hover:not(:disabled) {
+          background: linear-gradient(135deg, #059669, #047857);
+          transform: translateY(-2px);
+          box-shadow: var(--shadow-lg);
+        }
+      }
+    }
+  }
+}
+
+// Animation for form appearance
+.form-wrapper.show {
+  animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .toggle-btn {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .form-wrapper.show {
+    padding: 1.5rem;
+    margin-top: 0.75rem;
+  }
+  
+  .employee-form {
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.25rem;
+      
+      label {
+        font-size: 0.9rem;
+      }
+      
+      input, select {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.95rem;
+      }
+    }
+    
+    .form-actions {
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      
+      .btn {
+        width: 100%;
+        min-width: auto;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .form-wrapper.show {
+    padding: 1rem;
+  }
+  
+  .employee-form {
+    .form-group {
+      input, select {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}

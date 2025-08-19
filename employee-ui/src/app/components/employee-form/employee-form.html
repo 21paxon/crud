@@ -1,0 +1,106 @@
+<div class="employee-form-container">
+  <button 
+    class="btn btn-primary toggle-btn" 
+    (click)="toggleForm()"
+    [class.active]="showForm"
+  >
+    {{ showForm ? '✕ Close Form' : '➕ Add New Employee' }}
+  </button>
+
+  <div class="form-wrapper" [class.show]="showForm">
+    <form (ngSubmit)="onSubmit()" class="employee-form">
+      <h3>Add New Employee</h3>
+      
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input 
+          type="text" 
+          id="name"
+          [(ngModel)]="employee.name" 
+          name="name"
+          placeholder="Enter full name"
+          [class]="getValidationClass('name')"
+          required
+        >
+        <div class="validation-message" *ngIf="!employee.name.trim()">
+          Name is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input 
+          type="email" 
+          id="email"
+          [(ngModel)]="employee.email" 
+          name="email"
+          placeholder="Enter email address"
+          [class]="getValidationClass('email')"
+          required
+        >
+        <div class="validation-message" *ngIf="!employee.email.trim()">
+          Valid email is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department *</label>
+        <select 
+          id="department"
+          [(ngModel)]="employee.department" 
+          name="department"
+          [class]="getValidationClass('department')"
+          required
+        >
+          <option value="">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">
+            {{ dept }}
+          </option>
+        </select>
+        <div class="validation-message" *ngIf="!employee.department.trim()">
+          Department is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="salary">Annual Salary *</label>
+        <div class="salary-input-wrapper">
+          <span class="currency-symbol">$</span>
+          <input 
+            type="number" 
+            id="salary"
+            [(ngModel)]="employee.salary" 
+            name="salary"
+            placeholder="0.00"
+            [class]="getValidationClass('salary')"
+            step="0.01"
+            min="0"
+            required
+          >
+        </div>
+        <div class="validation-message" *ngIf="employee.salary <= 0">
+          Salary must be greater than 0
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="toggleForm()"
+          [disabled]="isSubmitting"
+        >
+          Cancel
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary submit-btn"
+          [disabled]="!isFormValid() || isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">Add Employee</span>
+          <span *ngIf="isSubmitting">Adding...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
